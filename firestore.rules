@@ -1,0 +1,271 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsernameId(username) {
+      return username is string
+        && username.size() >= 3
+        && username.size() <= 30
+        && username.matches('^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$')
+        && !username.matches('.*(\\.\\.|--|__|\\.-|-\\.|\\._|_\\.|_-|-_).*')
+        && !(username in [
+          'register', 'login', 'logout', 'signin', 'signup', 'dashboard',
+          'settings', 'forgot-password', 'verify-email', 'privacy-policy',
+          'terms-of-use', 'support', 'api', 'admin', 'assets', 'public',
+          'auth', 'account', 'accounts', 'bbtech', 'blackbox', 'black-box',
+          'black.box', 'official', 'system', 'root', 'help', 'contact',
+          'security', 'profile', 'user', 'users', 'username', 'usernames',
+          'doki', 'bbstore', 'bb-store', 'tune', 'graphia', 'motion', 'bx'
+        ]);
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['ar-EG', 'en-US', 'fr-FR', 'it-IT', 'ru-RU', 'zh-CN', 'de-DE'];
+    }
+
+    function isVerifiedForSensitiveChanges() {
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        request.auth.token.firebase.sign_in_provider != 'password'
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'emailVerified',
+          'generatedAccountId', 'username', 'preferredLanguage',
+          'authProviders', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'emailVerified',
+          'generatedAccountId', 'username', 'preferredLanguage',
+          'authProviders', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.email is string
+        && data.email.size() <= 254
+        && data.emailVerified is bool
+        && data.generatedAccountId is string
+        && data.generatedAccountId.size() >= 11
+        && data.generatedAccountId.size() <= 12
+        && data.generatedAccountId.matches('^bb-[a-z0-9]{8}$')
+        && isValidUsernameId(data.username)
+        && isValidLanguage(data.preferredLanguage)
+        && data.authProviders is list
+        && data.authProviders.size() >= 1
+        && data.authProviders.size() <= 5
+        && data.authProviders[0] is string
+        && data.authProviders[0].size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUsernameRecord(data, normalizedUsername) {
+      return data.keys().hasAll(['ownerUid', 'normalizedUsername', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'normalizedUsername', 'status', 'createdAt', 'updatedAt'])
+        && data.ownerUid is string
+        && data.ownerUid == request.auth.uid
+        && data.normalizedUsername is string
+        && data.normalizedUsername == normalizedUsername
+        && isValidUsernameId(data.normalizedUsername)
+        && data.status in ['active', 'reserved']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUsernameLock(data) {
+      return data.keys().hasAll(['state', 'updatedAt'])
+        && data.keys().hasOnly(['state', 'updatedAt'])
+        && data.state in ['active', 'reserved']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicProfile(data, normalizedUsername) {
+      return data.keys().hasAll(['username', 'displayName', 'updatedAt'])
+        && data.keys().hasOnly(['username', 'displayName', 'updatedAt'])
+        && data.username is string
+        && data.username == normalizedUsername
+        && isValidUsernameId(data.username)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Private User Profile (strictly owner-only)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/usernames/$(incoming().username))
+        && getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.ownerUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.status == 'active'
+        && existsAfter(/databases/$(database)/documents/publicProfiles/$(incoming().username));
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().generatedAccountId == existing().generatedAccountId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update display name, language, verification sync, or provider list
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'emailVerified', 'preferredLanguage', 'authProviders', 'email', 'updatedAt'])
+            && incoming().username == existing().username
+          ) ||
+          // Action: Atomic username change (requires verified email or OAuth provider)
+          (
+            isVerifiedForSensitiveChanges()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'updatedAt'])
+            && existsAfter(/databases/$(database)/documents/usernames/$(incoming().username))
+            && getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.ownerUid == request.auth.uid
+            && getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.status == 'active'
+            && existsAfter(/databases/$(database)/documents/publicProfiles/$(incoming().username))
+          )
+        );
+
+      allow delete: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId;
+    }
+
+    // 2. Owner-Scoped Username Ownership & Reservation Ledger
+    match /usernames/{normalizedUsername} {
+      allow get: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isSignedIn()
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && isValidUsernameRecord(incoming(), normalizedUsername)
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/usernameLocks/$(normalizedUsername))
+        && existsAfter(/databases/$(database)/documents/publicProfiles/$(normalizedUsername));
+
+      allow update: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && isValidUsernameRecord(incoming(), normalizedUsername)
+        && existing().ownerUid == request.auth.uid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().normalizedUsername == existing().normalizedUsername
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && (
+          (
+            incoming().status == 'active'
+            && existsAfter(/databases/$(database)/documents/publicProfiles/$(normalizedUsername))
+            && getAfter(/databases/$(database)/documents/usernameLocks/$(normalizedUsername)).data.state == 'active'
+          ) ||
+          (
+            incoming().status == 'reserved'
+            && !existsAfter(/databases/$(database)/documents/publicProfiles/$(normalizedUsername))
+            && getAfter(/databases/$(database)/documents/usernameLocks/$(normalizedUsername)).data.state == 'reserved'
+          )
+        );
+
+      allow delete: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    // 3. Zero-PII Single-Document Username Availability Lock
+    match /usernameLocks/{normalizedUsername} {
+      allow get: if isValidUsernameId(normalizedUsername);
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && isValidUsernameLock(incoming())
+        && incoming().state == 'active'
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/usernames/$(normalizedUsername))
+        && getAfter(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.ownerUid == request.auth.uid;
+
+      allow update: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && isValidUsernameLock(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['state', 'updatedAt'])
+        && exists(/databases/$(database)/documents/usernames/$(normalizedUsername))
+        && get(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.ownerUid == request.auth.uid;
+
+      allow delete: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && exists(/databases/$(database)/documents/usernames/$(normalizedUsername))
+        && get(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.ownerUid == request.auth.uid;
+    }
+
+    // 4. Minimal Public Profile Lookup (Zero UID, Zero Email, Zero Private Data)
+    match /publicProfiles/{normalizedUsername} {
+      allow get: if isValidUsernameId(normalizedUsername);
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && isValidPublicProfile(incoming(), normalizedUsername)
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/usernames/$(normalizedUsername))
+        && getAfter(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.ownerUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.status == 'active';
+
+      allow update: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && isValidPublicProfile(incoming(), normalizedUsername)
+        && incoming().username == existing().username
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && exists(/databases/$(database)/documents/usernames/$(normalizedUsername))
+        && get(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.ownerUid == request.auth.uid;
+
+      allow delete: if isSignedIn()
+        && isValidUsernameId(normalizedUsername)
+        && exists(/databases/$(database)/documents/usernames/$(normalizedUsername))
+        && get(/databases/$(database)/documents/usernames/$(normalizedUsername)).data.ownerUid == request.auth.uid;
+    }
+  }
+}

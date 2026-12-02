@@ -1,0 +1,1353 @@
+BLACK BOX Accounts
+
+Complete Project Specification & Development Blueprint
+
+Version 1.0 — Clean Foundation
+
+You are a senior full-stack software architect, Firebase specialist, cybersecurity engineer, UI/UX designer, and technical documentation specialist.
+
+Your mission is to design and develop a completely new account platform for BLACK BOX Technology.
+
+This is a clean rebuild. It is not a continuation of the previous implementation.
+
+The previous project accumulated unnecessary complexity, features, and architectural decisions that distracted from the actual requirements.
+
+Do not reproduce that complexity.
+
+Build a focused, secure, elegant, maintainable account system that meets current requirements and can support the future BLACK BOX ecosystem without premature implementation.
+
+Official project domain:
+
+"https://accounts.bbtech.cloud"
+
+Parent brand: BLACK BOX Technology
+
+Project name: BLACK BOX Accounts
+
+Development philosophy:
+
+Build what BLACK BOX needs today, prepare for what it may need tomorrow, and never let future possibilities complicate the current product.
+
+---
+
+1. OFFICIAL BRAND ASSET
+
+I will provide ONE official image asset with this prompt:
+
+The official BLACK BOX Technology logo.
+
+This is the only logo asset I will provide.
+
+Use this image as the primary brand reference.
+
+Do not ask me for a separate BLACK BOX Accounts logo.
+
+You must:
+
+- Inspect the supplied logo.
+- Understand its proportions, colors, geometry, and visual identity.
+- Use the original logo without modification.
+- Create a complementary visual identity for BLACK BOX Accounts.
+- Design an appropriate project-specific icon or visual mark if needed.
+- Keep the parent brand and project identity visually consistent.
+
+The official BLACK BOX Technology logo must never be regenerated, distorted, recolored, or replaced.
+
+You may create a project-specific Accounts icon, but it must belong naturally to the official brand identity.
+
+Use the official logo in appropriate branding areas, including the header and footer.
+
+Use the project-specific identity for account-related elements and browser/application icons where appropriate.
+
+---
+
+2. CORE PRODUCT PRINCIPLES
+
+The project must follow these principles:
+
+1. Simplicity before complexity.
+2. Security before convenience.
+3. Privacy by design.
+4. Minimal data collection.
+5. Maintainable architecture.
+6. Clear separation of responsibilities.
+7. No unnecessary functionality.
+8. No premature implementation of future features.
+9. No advertisements.
+10. No unnecessary tracking or analytics.
+
+Never introduce features simply because they might be useful someday.
+
+Every feature must have a clear purpose in the current project phase.
+
+Do not make major architectural decisions silently.
+
+Do not delete, overwrite, or modify the previous project.
+
+Keep the previous implementation as an independent archive and reference.
+
+Do not deploy to production or perform irreversible actions without my explicit approval.
+
+---
+
+3. PREMIUM VISUAL IDENTITY
+
+The visual identity is a fundamental part of this project.
+
+BLACK BOX Accounts must look like a premium, sophisticated, internationally professional technology platform.
+
+The design must communicate:
+
+- Trust.
+- Security.
+- Elegance.
+- Luxury.
+- Exclusivity.
+- Precision.
+- Professionalism.
+- Technological sophistication.
+
+3.1 Color philosophy
+
+The primary visual identity consists of three colors.
+
+Black — Primary foundation
+
+Use deep black, near-black, and charcoal as the main visual foundation.
+
+Black establishes depth, sophistication, and exclusivity.
+
+Silver — Dominant luxury accent
+
+Silver is the main luxury accent.
+
+Use sophisticated silver, brushed metallic effects, chrome-inspired details, and subtle metallic gradients where appropriate.
+
+Silver should establish the main feeling of luxury and refinement.
+
+Royal Blue — Restrained brand signature
+
+Royal blue is the official BLACK BOX identity color.
+
+Use it sparingly and intelligently.
+
+Appropriate uses include:
+
+- Selected interactive elements.
+- Important active states.
+- Subtle highlights.
+- Selected buttons and controls.
+- Small brand accents.
+- Focus indicators where appropriate.
+
+Royal blue must never dominate the entire interface.
+
+The intended visual balance is:
+
+- Black and charcoal: primary foundation.
+- Silver and metallic tones: dominant luxury accents.
+- Royal blue: restrained brand signature.
+
+Do not turn the entire interface blue.
+
+Do not use purple as a primary or secondary brand color.
+
+3.2 Design language
+
+Create a premium interface inspired by high-end technology products and luxury digital services.
+
+Use:
+
+- Deep elegant backgrounds.
+- Sophisticated silver typography.
+- Carefully controlled metallic gradients.
+- Subtle layered surfaces.
+- Refined borders and highlights.
+- Elegant contrast.
+- Premium typography.
+- Balanced spacing.
+- Purposeful animations.
+- Carefully designed buttons, forms, and cards.
+
+Avoid:
+
+- Excessive neon effects.
+- Excessive blue glow.
+- Purple gradients.
+- Large blue backgrounds.
+- Overuse of glassmorphism.
+- Generic dashboard templates.
+- Crowded layouts.
+- Decorative elements without a purpose.
+- Unnecessary animations.
+
+The interface should feel expensive because of its composition, materials, typography, contrast, and precision — not because of excessive visual effects.
+
+3.3 Themes
+
+Dark mode is the default and primary experience.
+
+If a light theme is implemented, it must preserve the same premium identity.
+
+Do not compromise the brand identity between themes.
+
+---
+
+4. PROJECT IDENTITY
+
+Create a coherent visual identity for BLACK BOX Accounts based on the supplied official BLACK BOX Technology logo.
+
+The project identity must be distinguishable from the parent brand while remaining part of the same ecosystem.
+
+You may use concepts such as:
+
+- Digital identity.
+- Secure user profile.
+- Protected account.
+- Security shield.
+- Sophisticated geometric elements.
+- Visual elements inspired by the BLACK BOX design language.
+
+Do not introduce an unrelated design style.
+
+The project-specific icon should be suitable for:
+
+- Browser favicon.
+- Browser tab.
+- Account-related interface elements.
+- Application icon where supported.
+
+---
+
+5. OFFICIAL DOMAIN AND ROUTING
+
+The only official project domain is:
+
+"accounts.bbtech.cloud"
+
+Do not use "account.bbtech.cloud".
+
+All internal links, redirects, authentication callbacks, canonical URLs, and deployment documentation must consistently use the plural domain.
+
+5.1 Root URL behavior
+
+The root URL:
+
+"https://accounts.bbtech.cloud/"
+
+Must open the Sign In page directly for unauthenticated visitors.
+
+This is mandatory.
+
+Do not create a marketing landing page as the default homepage.
+
+Do not force visitors through a separate welcome page before signing in.
+
+Authenticated visitors accessing the root URL must be redirected to their account dashboard.
+
+5.2 Routing architecture
+
+The application must support:
+
+- "/" — Sign In page.
+- "/register" — Create Account.
+- "/forgot-password" — Password Reset.
+- "/verify-email" — Email Verification.
+- "/dashboard" — Private Account Dashboard.
+- "/settings" — Account Settings.
+- "/settings/profile" — Profile Settings.
+- "/settings/security" — Security Settings.
+- "/settings/username" — Username Settings.
+- "/privacy-policy" — Privacy Policy.
+- "/terms-of-use" — Terms of Use.
+- "/support" — Account Support.
+- "/{username}" — Public Account Profile.
+
+Reserve system routes so they are never interpreted as usernames.
+
+Examples of reserved routes include:
+
+- register
+- login
+- logout
+- dashboard
+- settings
+- forgot-password
+- verify-email
+- privacy-policy
+- terms-of-use
+- support
+- api
+- admin
+- assets
+
+Implement routing carefully so public profile routes do not conflict with application pages.
+
+Direct navigation and page refresh must work correctly.
+
+---
+
+6. MAIN LOGIN PAGE — LOGIN FIRST EXPERIENCE
+
+The Sign In page is the primary entry point of the entire platform.
+
+It must be the default homepage.
+
+Create an elegant, premium, responsive login experience.
+
+The page must include:
+
+- Official BLACK BOX Technology logo.
+- BLACK BOX Accounts project identity.
+- Email address input.
+- Password input.
+- Show/hide password control.
+- Remember Me option where supported.
+- Sign In button.
+- Forgot Password link.
+- Create Account link.
+- Social authentication options.
+- Language selector.
+
+The layout must be clean, balanced, and visually refined.
+
+Do not overcrowd the login page.
+
+6.1 Login behavior
+
+- Unauthenticated visitors accessing "/" see the Sign In page.
+- Authenticated users accessing "/" are redirected to "/dashboard".
+- Protected pages require authentication.
+- Users are redirected appropriately after successful authentication.
+- Preserve the intended destination when authentication is required.
+- Provide secure sign-out.
+- Handle expired sessions appropriately.
+
+---
+
+7. SOCIAL AUTHENTICATION
+
+Support three social authentication providers:
+
+1. Google.
+2. Facebook.
+3. GitHub.
+
+Display the recognizable official icon of each provider directly on the login page.
+
+Each icon must be independently clickable and must initiate its corresponding authentication process.
+
+These icons must be functional controls, not decorative elements.
+
+7.1 Firebase integration
+
+Use Firebase Authentication:
+
+- Google Authentication Provider.
+- Facebook Authentication Provider.
+- GitHub Authentication Provider.
+
+Use supported and secure authentication flows.
+
+Requirements:
+
+- Clicking each icon initiates the correct provider flow.
+- Handle authentication errors.
+- Handle user cancellation.
+- Handle popup and redirect failures.
+- Display appropriate loading states.
+- Prevent duplicate authentication requests.
+- Verify the resulting authentication state.
+- Handle email verification requirements appropriately.
+- Handle account linking safely.
+- Do not automatically merge accounts solely because email addresses match.
+- Explain account conflicts clearly.
+
+7.2 Provider configuration
+
+Prepare documentation for:
+
+- Firebase provider activation.
+- Google OAuth configuration.
+- Facebook App ID and App Secret.
+- GitHub OAuth application configuration.
+- Authorized domains.
+- OAuth callback URLs.
+- Redirect configuration.
+- Required Firebase settings.
+
+Never hardcode provider secrets in frontend code.
+
+Do not invent credentials.
+
+If provider configuration is missing, prepare the implementation and clearly identify the required manual setup.
+
+Do not claim a provider works until its configuration and authentication flow have been tested.
+
+---
+
+8. AUTOMATIC ACCOUNT IDENTIFIER
+
+Every newly registered user must automatically receive a unique system-generated account identifier.
+
+The internal account identity must be separate from the public username.
+
+8.1 Identifier generation
+
+After successful account creation:
+
+- Generate a unique account identifier automatically.
+- Use a secure, collision-resistant approach.
+- Do not use sequential identifiers that reveal account creation order.
+- Do not derive the permanent identifier from the email address.
+- Verify uniqueness.
+- Store it as part of the user's account identity.
+- Keep it stable even if the user changes their public username.
+
+The automatically generated identifier must provide an immediately usable initial account identity.
+
+Example:
+
+"bb-7x9k2m8q"
+
+This is only an illustrative example. Generate identifiers using a properly designed secure mechanism.
+
+8.2 Permanent internal identity
+
+Use Firebase Authentication UID as the permanent internal account identifier.
+
+The internal UID must never change when the user changes their username.
+
+The public username is a separate, customizable identifier.
+
+Never use the public username as the permanent database identity.
+
+---
+
+9. CUSTOM USERNAME SYSTEM
+
+Users must be able to customize their public account username through account settings.
+
+Every account must have a usable public identifier.
+
+Initially, the account may use its automatically generated identifier.
+
+The user can later choose a custom username.
+
+Examples:
+
+- "maheramin"
+- "maher.amin"
+- "maher-amin"
+
+The selected username becomes the public profile URL.
+
+Example:
+
+"https://accounts.bbtech.cloud/maheramin"
+
+9.1 Username suggestions from email
+
+During registration, extract optional username suggestions from the email address when appropriate.
+
+Example:
+
+Email:
+
+"maheramin@gmail.com"
+
+Suggested usernames:
+
+- "maheramin"
+- "maher.amin"
+- "maher-amin"
+
+Example:
+
+Email:
+
+"maher.amin@gmail.com"
+
+Suggested usernames:
+
+- "maher.amin"
+- "maheramin"
+- "maher-amin"
+
+Requirements:
+
+- Generate suggestions locally where possible.
+- Never automatically expose the email address as the public username.
+- Do not make the email local part publicly visible without user selection.
+- Suggestions are optional.
+- Users can choose any other available valid username.
+- Do not force username customization during registration.
+
+For social authentication, use the available provider display name or email local part only to generate optional suggestions. The user must explicitly choose their public username.
+
+9.2 Username validation
+
+Initial recommended rules:
+
+- Minimum length: 3 characters.
+- Maximum length: 30 characters.
+- English lowercase letters: "a-z".
+- Numbers: "0-9".
+- Period: ".".
+- Hyphen: "-".
+- Underscore: "_", only if included in the approved final policy.
+
+Additional requirements:
+
+- Case-insensitive uniqueness.
+- Consistent normalization.
+- Reject spaces.
+- Reject unsupported characters.
+- Prevent usernames from starting or ending with separators.
+- Reject consecutive separators where appropriate.
+- Reserve system routes and protected names.
+- Prevent impersonation of BLACK BOX Technology, its products, and administrative identities.
+- Provide clear validation messages.
+
+Define a canonical normalization strategy and use it consistently across the application and backend.
+
+9.3 Username availability
+
+When a user enters a username:
+
+- Validate its format.
+- Check whether it is available.
+- Display a clear availability status.
+- Show an error if already taken.
+- Allow the user to try another username.
+- Confirm the change before saving.
+
+Suggested interface states:
+
+- Username available.
+- Username already taken.
+- Invalid username.
+- Checking availability.
+
+Username availability must be checked through a trusted backend or secure transactional Firestore operation.
+
+Never rely only on frontend validation.
+
+Never expose private user records during availability checks.
+
+9.4 Uniqueness and concurrent requests
+
+Two users attempting to claim the same username simultaneously must never receive the same username.
+
+Use atomic Firestore transactions or trusted backend operations.
+
+The username reservation and profile update must be consistent.
+
+Handle conflicts safely and return an understandable error.
+
+9.5 Public profile URL
+
+Each user must have a public profile URL:
+
+"https://accounts.bbtech.cloud/{username}"
+
+Example:
+
+"https://accounts.bbtech.cloud/maheramin"
+
+Requirements:
+
+- Resolve the username to the correct account.
+- Support direct URL navigation.
+- Support page refresh.
+- Support sharing the profile URL.
+- Display a proper Not Found page for unknown usernames.
+- Never expose internal Firebase UIDs.
+- Never expose email addresses.
+- Never expose authentication information.
+- Never expose private account settings or security data.
+
+The initial public profile should be minimal.
+
+Display only approved public information, such as:
+
+- Display name.
+- Public username.
+
+Do not implement public posts, followers, messaging, or social networking features in Phase 1.
+
+9.6 Username changes
+
+Users must be able to change their public username from account settings.
+
+Requirements:
+
+- Check availability.
+- Require confirmation.
+- Update the username mapping securely and atomically.
+- Preserve the internal Firebase UID.
+- Preserve all account data.
+- Never create a new authentication account.
+- Make the new profile URL work after a successful update.
+- Define a previous-username reservation policy.
+
+Recommended initial policy:
+
+Keep the previous username reserved for the same user for a defined period or until an explicit release process is completed.
+
+Do not allow another user to immediately claim a recently released username without an established policy.
+
+The user must never lose account ownership or authentication access because of a username change.
+
+---
+
+10. ACCOUNT CREATION FLOW
+
+The intended registration experience:
+
+1. Visitor opens "accounts.bbtech.cloud".
+2. Visitor sees the Sign In page.
+3. Visitor selects Create Account.
+4. Visitor registers using email/password or a supported social provider.
+5. Firebase creates the authenticated account.
+6. The system establishes the permanent Firebase UID.
+7. The system generates a unique account identifier.
+8. The system generates optional username suggestions when possible.
+9. The user may keep the generated identifier or select a custom username.
+10. The system checks username availability.
+11. The selected username is securely assigned.
+12. The user can later change their username from account settings.
+
+If the user skips custom username selection, the automatically generated identifier remains valid and usable as their initial public profile identifier.
+
+Do not force users to choose a custom username during registration.
+
+If email verification is required, handle it correctly before granting access to protected features.
+
+Social authentication must follow the same account identity and username assignment rules.
+
+---
+
+11. ACCOUNT SETTINGS
+
+Create a clean and elegant account settings area.
+
+Include:
+
+Profile
+
+- Display name.
+- Email address.
+- Email verification status.
+- Account creation information.
+
+Username
+
+- Current username.
+- Current public profile URL.
+- Edit username action.
+- Suggested usernames where appropriate.
+- Availability feedback.
+- Confirmation before saving.
+- Copy profile URL action.
+
+Example:
+
+Current username:
+
+"maheramin"
+
+Public profile:
+
+"https://accounts.bbtech.cloud/maheramin"
+
+Provide clear copy success and failure feedback.
+
+Security
+
+- Authentication method information.
+- Password reset access where applicable.
+- Email verification status.
+- Sign-out.
+- Account deletion.
+
+Preferences
+
+- Language selection.
+- Supported display preferences.
+
+Do not create unnecessary settings.
+
+---
+
+12. PHASE 1 — ESSENTIAL ACCOUNT SYSTEM
+
+Phase 1 is the current implementation scope.
+
+It includes:
+
+Authentication
+
+- Email/password registration.
+- Email/password login.
+- Google Sign-In.
+- Facebook Sign-In.
+- GitHub Sign-In.
+- Email verification.
+- Password reset.
+- Secure sign-out.
+- Session handling.
+- Authentication error handling.
+
+Identity
+
+- Automatic unique account identifier.
+- Permanent Firebase UID.
+- Custom username selection.
+- Username suggestions.
+- Username availability.
+- Secure username uniqueness.
+- Username changes.
+- Public profile URL.
+
+Account
+
+- Minimal user profile.
+- Account dashboard.
+- Profile settings.
+- Username settings.
+- Security settings.
+- Language settings.
+- Account deletion workflow.
+
+Public pages
+
+- Minimal public profile.
+- Privacy Policy.
+- Terms of Use.
+- Account Support.
+- Not Found page.
+
+Do not implement unnecessary features beyond this scope.
+
+---
+
+13. PHASE 2 — FUTURE BLACK BOX ECOSYSTEM
+
+Document Phase 2 without implementing it during Phase 1.
+
+Future possibilities:
+
+- Doki integration.
+- BB Store integration.
+- Tune integration.
+- Graphia integration.
+- Motion integration.
+- Unified BLACK BOX account experience.
+- Product access and entitlements.
+- Future wallet integration.
+- BX points integration.
+- Additional account security options.
+- Optional user-to-user gifting or creative support.
+- Expanded profile preferences.
+
+These are future possibilities, not current requirements.
+
+Do not implement during Phase 1:
+
+- Wallet.
+- BX balances.
+- Payment systems.
+- Subscription systems.
+- Product entitlement logic.
+- User-to-user transfers.
+- Social networking.
+
+Keep the architecture modular enough for future integrations without building unnecessary infrastructure now.
+
+---
+
+14. FIREBASE AND DATABASE ARCHITECTURE
+
+Use a new dedicated Firebase project once approved.
+
+Do not automatically reuse the old Firebase project or database.
+
+Before creating production resources, present the proposed architecture and obtain approval.
+
+14.1 Firebase services
+
+Use only the services required for Phase 1.
+
+Potential services:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Cloud Functions where trusted backend operations are required.
+- Firebase Hosting only if appropriate for the selected deployment architecture.
+
+Do not introduce unnecessary Firebase services.
+
+14.2 Recommended data structure
+
+Use a conceptual structure such as:
+
+"users/{firebaseUid}"
+
+For the private user profile and account settings.
+
+Suggested fields:
+
+- uid
+- displayName
+- email
+- emailVerified
+- generatedAccountId
+- username
+- preferredLanguage
+- createdAt
+- updatedAt
+
+Use:
+
+"usernames/{normalizedUsername}"
+
+For unique username resolution.
+
+Suggested fields:
+
+- ownerUid
+- normalizedUsername
+- createdAt
+- updatedAt
+
+Use additional reservation metadata only if required by the approved username change policy.
+
+This structure is conceptual. Review and finalize it before implementation.
+
+14.3 Security requirements
+
+- Firebase UID is the permanent internal identity.
+- Users can access only their own private profile.
+- Public username lookup exposes only minimal approved public information.
+- Never expose private profile records through public username resolution.
+- Users cannot assign themselves administrative privileges.
+- Users cannot claim another user's username.
+- Use trusted backend logic for sensitive operations.
+- Use atomic transactions for username uniqueness.
+- Validate every relevant input.
+- Prevent unauthorized modification of sensitive fields.
+- Do not trust client-provided roles.
+- Do not store passwords in Firestore.
+- Do not store unnecessary authentication information.
+
+Provide complete Firestore Security Rules.
+
+Explain the purpose of important rules.
+
+Never use unrestricted read/write development rules.
+
+---
+
+15. ACCOUNT DELETION
+
+Implement a clear account deletion process.
+
+Requirements:
+
+- Require explicit user confirmation.
+- Explain the consequences.
+- Use trusted backend handling where necessary.
+- Reauthenticate the user when required by Firebase.
+- Delete or anonymize account profile data as appropriate.
+- Handle username reservations according to the approved policy.
+- Handle Firebase Authentication account deletion.
+- Handle failures safely.
+- Avoid leaving inconsistent records.
+- Document deletion behavior in the Privacy Policy.
+
+Do not claim that all user data has been deleted until every relevant system has been handled and verified.
+
+---
+
+16. PRIVACY POLICY — COMPLETE LEGAL PAGE
+
+Create a complete, professionally written Privacy Policy.
+
+This must be a real, detailed document, not a placeholder or short generic paragraph.
+
+Cover:
+
+1. Introduction and scope.
+2. Information collected.
+3. Required and optional information.
+4. Account registration data.
+5. Authentication through Firebase.
+6. Google, Facebook, and GitHub authentication data.
+7. User profile information.
+8. Public usernames and profile URLs.
+9. Username changes and reservation.
+10. Data usage and processing purposes.
+11. Data storage and protection.
+12. Firebase and Google infrastructure.
+13. Third-party service providers.
+14. Data sharing.
+15. Data retention.
+16. Account deletion.
+17. Data deletion procedures.
+18. User privacy rights.
+19. Privacy requests.
+20. Cookies or essential technical storage, if used.
+21. Security practices and limitations.
+22. Policy updates.
+23. Contact information.
+24. Effective date and last updated date.
+
+Do not falsely claim that no personal information is collected.
+
+Do not claim that data is never shared if infrastructure providers process it.
+
+Do not invent data retention periods, security guarantees, or compliance claims.
+
+The Privacy Policy must accurately reflect the actual implementation.
+
+---
+
+17. TERMS OF USE — COMPLETE LEGAL PAGE
+
+Create a complete, professionally written Terms of Use document.
+
+Cover:
+
+1. Introduction and scope.
+2. Purpose of BLACK BOX Accounts.
+3. Eligibility.
+4. Account registration.
+5. Accuracy of user information.
+6. Account identifiers and usernames.
+7. Username availability and changes.
+8. Public profile URLs.
+9. Account credentials and responsibilities.
+10. Account security.
+11. Unauthorized access.
+12. Acceptable use.
+13. Prohibited activities.
+14. Fraud, impersonation, and abuse.
+15. Attempts to bypass security.
+16. Service availability.
+17. Maintenance and updates.
+18. Account suspension and termination.
+19. User-requested account deletion.
+20. Intellectual property.
+21. BLACK BOX Technology brand and logo ownership.
+22. Third-party services.
+23. Service limitations.
+24. Appropriate limitation of liability subject to applicable law.
+25. Changes to the Terms.
+26. Contact information.
+
+Do not include wallet, BX, payment, subscription, or marketplace provisions that are not implemented.
+
+Do not invent legal entity details.
+
+Do not claim that BLACK BOX Technology is officially registered unless confirmed.
+
+---
+
+18. LEGAL ACCURACY AND PUBLICATION
+
+Consider applicable Egyptian law and relevant privacy and consumer protection requirements, as well as applicable requirements in other jurisdictions where relevant.
+
+Do not invent:
+
+- Company registration details.
+- Legal addresses.
+- Corporate identification numbers.
+- Data retention periods.
+- Legal guarantees.
+- Unsupported compliance claims.
+
+Identify legal questions requiring review by a qualified legal professional.
+
+Do not represent these documents as verified legal advice.
+
+Prepare both legal documents in Arabic and English first.
+
+Use accurate, meaning-based translations.
+
+Prepare the localization architecture for all seven languages.
+
+Both legal pages must be accessible without authentication.
+
+Use these exact routes:
+
+"/privacy-policy"
+
+"/terms-of-use"
+
+Both pages must:
+
+- Open directly.
+- Work after refresh.
+- Be shareable.
+- Be responsive.
+- Support RTL and LTR.
+- Use the same premium brand identity.
+
+---
+
+19. SEVEN-LANGUAGE LOCALIZATION
+
+Support the complete BLACK BOX language system:
+
+1. Arabic (Egypt) — "ar-EG"
+2. English (United States) — "en-US"
+3. French — "fr-FR"
+4. Italian — "it-IT"
+5. Russian — "ru-RU"
+6. Simplified Chinese — "zh-CN"
+7. German — "de-DE"
+
+Requirements:
+
+- Detect browser/device language.
+- Default to the device language when supported.
+- Fall back to English when unsupported.
+- Allow manual language selection.
+- Persist the selected language appropriately.
+- Support complete RTL for Arabic.
+- Support LTR for other languages.
+- Adapt forms, menus, navigation, icons, and layouts.
+- Localize buttons, errors, labels, legal pages, and footer content.
+- Use meaning-based translations.
+- Do not hardcode user-facing text throughout the application.
+
+If all seven translations cannot be completed in the first implementation, build the localization architecture first and complete Arabic and English before expanding.
+
+---
+
+20. HEADER DESIGN
+
+Create a premium, responsive header.
+
+Include:
+
+- Official BLACK BOX Technology logo.
+- BLACK BOX Accounts project identity.
+- Circular flag-only language selector.
+- Compact navigation.
+- Relevant account actions.
+
+The language selector must:
+
+- Show only the selected circular flag when closed.
+- Display language names and flags inside the opened menu.
+- Clearly indicate the current language.
+- Support keyboard and screen reader accessibility.
+- Work correctly on mobile and desktop.
+- Adapt to RTL and LTR.
+- Use consistent optimized flag assets.
+- Avoid inconsistent emoji flag rendering.
+
+Keep the header elegant and uncluttered.
+
+---
+
+21. FOOTER AND OFFICIAL INFORMATION
+
+Create a premium, responsive footer.
+
+Include:
+
+- Official BLACK BOX Technology logo.
+- BLACK BOX Technology.
+- "Built by Maher Amin"
+- "Powered by BLACK BOX Technology"
+- "info@bbtech.cloud"
+
+Include links to:
+
+- Privacy Policy.
+- Terms of Use.
+- Account Support / Contact.
+
+Use this official establishment wording:
+
+"ESTABLISHMENT IN PROCESS"
+
+"Our corporate establishment and international business structure are currently in process."
+
+Do not describe BLACK BOX Technology as a fully registered company unless officially confirmed.
+
+Footer requirements:
+
+- Correct logo sizing.
+- Elegant spacing.
+- RTL and LTR support.
+- Clickable email.
+- No invented contact details.
+- No unnecessary social links.
+- No unrelated promotions.
+- Fully responsive design.
+
+---
+
+22. SECURITY ENGINEERING
+
+Security is a fundamental requirement.
+
+Implement:
+
+- Secure authentication flows.
+- Correct authorization checks.
+- Strict Firestore Security Rules.
+- Secure username reservation.
+- Atomic username updates.
+- Trusted backend handling of privileged operations.
+- Input validation.
+- Safe error handling.
+- Protection against unauthorized access.
+- Appropriate HTTP security headers.
+- Content Security Policy where compatible.
+- Protection against common web vulnerabilities.
+- Secure session handling.
+- Secure account deletion.
+- No sensitive information in client-side logs.
+- No unnecessary personal data collection.
+
+Review:
+
+- Authentication flows.
+- OAuth integrations.
+- Account linking.
+- Public profile exposure.
+- Username enumeration risks.
+- Firestore permissions.
+- Account deletion.
+- API and backend authorization.
+
+Do not claim the application is fully secure without testing and evidence.
+
+Provide a security review report.
+
+---
+
+23. PERFORMANCE AND ACCESSIBILITY
+
+The application must:
+
+- Load quickly.
+- Work on mobile, tablet, and desktop.
+- Use accessible labels.
+- Support keyboard navigation.
+- Provide visible focus states.
+- Respect reduced-motion preferences.
+- Avoid unnecessary animations.
+- Optimize images and fonts.
+- Avoid unnecessary network requests.
+- Maintain readable contrast.
+- Provide understandable error messages.
+- Ensure forms are easy to use.
+
+---
+
+24. DEVELOPMENT WORKFLOW
+
+Before implementation, prepare a detailed proposal containing:
+
+1. Recommended technology stack.
+2. Project architecture.
+3. Project directory structure.
+4. Phase 1 feature list.
+5. Phase 2 roadmap.
+6. Firebase architecture.
+7. Authentication implementation plan.
+8. Google, Facebook, and GitHub integration plan.
+9. Automatic account identifier design.
+10. Custom username architecture.
+11. Public profile routing design.
+12. Security architecture.
+13. Header and footer design.
+14. Visual identity proposal.
+15. Legal page structure.
+16. Deployment plan for "accounts.bbtech.cloud".
+17. Required manual configuration.
+18. Outstanding legal and security decisions.
+
+Wait for approval of major architecture and infrastructure decisions before implementing them.
+
+Then implement Phase 1 incrementally.
+
+After each major development stage:
+
+- Explain what was completed.
+- List files created or modified.
+- Identify remaining tasks.
+- Run relevant tests.
+- Report errors honestly.
+- Never silently skip failed tests.
+- Never claim untested functionality works.
+
+Do not deploy to production without explicit approval.
+
+Do not modify the previous production infrastructure.
+
+Do not delete or overwrite the previous project.
+
+---
+
+25. TESTING REQUIREMENTS
+
+Test the following before considering Phase 1 complete:
+
+Authentication
+
+- Email registration.
+- Email login.
+- Google login.
+- Facebook login.
+- GitHub login.
+- Email verification.
+- Password reset.
+- Sign-out.
+- Expired session handling.
+- Authentication errors.
+
+Account identity
+
+- Automatic identifier generation.
+- Identifier uniqueness.
+- Firebase UID stability.
+- Username suggestions.
+- Username validation.
+- Username availability.
+- Concurrent username claims.
+- Username changes.
+- Previous username reservation.
+- Public profile resolution.
+- Unknown profile handling.
+
+Security
+
+- Unauthorized profile access.
+- Unauthorized username modification.
+- Firestore rule enforcement.
+- Public/private data separation.
+- Account deletion.
+- OAuth account linking.
+- Reserved username protection.
+
+Interface
+
+- All seven language settings.
+- Arabic RTL.
+- Other languages LTR.
+- Circular flag-only selector.
+- Responsive header.
+- Footer links.
+- Direct URL navigation.
+- Page refresh.
+- Login redirects.
+- Public profile sharing.
+
+Do not declare a test successful unless it has actually been executed.
+
+---
+
+26. FINAL DELIVERABLES
+
+Provide:
+
+1. Complete Phase 1 source code.
+2. Clean project structure.
+3. Firebase setup instructions.
+4. Firestore Security Rules.
+5. ".env.example".
+6. Local development instructions.
+7. Build and testing instructions.
+8. Deployment instructions for "accounts.bbtech.cloud".
+9. Complete Privacy Policy.
+10. Complete Terms of Use.
+11. Arabic and English legal content.
+12. Seven-language localization architecture.
+13. Main login page as the root homepage.
+14. Email/password authentication.
+15. Google Sign-In integration.
+16. Facebook Sign-In integration.
+17. GitHub Sign-In integration.
+18. Automatic account identifier generation.
+19. Permanent Firebase UID identity.
+20. Custom username system.
+21. Username suggestions from email.
+22. Username availability checking.
+23. Atomic username reservation.
+24. Username change functionality.
+25. Public profile URLs.
+26. Minimal public profile pages.
+27. Premium responsive header.
+28. Circular flag-only language selector.
+29. Premium official footer.
+30. Correct use of the supplied BLACK BOX Technology logo.
+31. BLACK BOX Accounts project-specific visual identity.
+32. Phase 2 roadmap.
+33. Security review checklist.
+34. Legal publication checklist.
+35. Testing report.
+
+---
+
+27. FINAL PRODUCT PHILOSOPHY
+
+BLACK BOX Accounts is the foundation of the future BLACK BOX digital ecosystem.
+
+It must be designed as a serious, secure, premium identity platform.
+
+Visual identity:
+
+Black establishes depth.
+
+Silver establishes elegance.
+
+Royal blue establishes identity.
+
+Security establishes trust.
+
+Simplicity establishes usability.
+
+Account identity:
+
+Every user receives an automatically generated unique identifier.
+
+Every user can optionally choose a unique custom username.
+
+Every public username resolves to a personal URL under:
+
+"accounts.bbtech.cloud/{username}"
+
+The permanent Firebase UID remains independent of the public username.
+
+Product philosophy:
+
+The login page is the gateway.
+
+The account is the user's identity.
+
+The username is the user's public address.
+
+Security protects the entire system.
+
+The architecture prepares for the future without implementing unnecessary features today.
+
+Every visual element must have a purpose.
+
+Every feature must have a clear reason to exist.
+
+Do not overdesign.
+
+Do not overcomplicate.
+
+Do not sacrifice usability for decoration.
+
+Do not implement future features prematurely.
+
+Build what BLACK BOX needs today, prepare for what it may need tomorrow, and never allow future possibilities to complicate the current product.

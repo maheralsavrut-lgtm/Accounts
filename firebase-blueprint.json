@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account identity, settings, and metadata strictly isolated to the owning Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Permanent Firebase Authentication UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown on dashboard and public profile.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Primary email address associated with the account.",
+          "maxLength": 254
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Whether the user's email address has been verified."
+        },
+        "generatedAccountId": {
+          "type": "string",
+          "description": "Immutable system-generated collision-resistant account identifier (e.g., bb-7x9k2m8q).",
+          "minLength": 11,
+          "maxLength": 12,
+          "pattern": "^bb-[a-z0-9]{8}$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Current normalized public username resolving to accounts.bbtech.cloud/{username}.",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred UI locale code.",
+          "enum": ["ar-EG", "en-US", "fr-FR", "it-IT", "ru-RU", "zh-CN", "de-DE"]
+        },
+        "authProviders": {
+          "type": "array",
+          "description": "List of linked Firebase authentication provider IDs (max 5)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account record was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "emailVerified",
+        "generatedAccountId",
+        "username",
+        "preferredLanguage",
+        "authProviders",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameRecord": {
+      "title": "UsernameRecord",
+      "description": "Private ownership and reservation ledger preventing concurrent claims and unauthorized reuse of previous usernames.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase UID of the user who owns or holds reservation on this username.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "normalizedUsername": {
+          "type": "string",
+          "description": "Canonical lowercase normalized username.",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current state of the username reservation.",
+          "enum": ["active", "reserved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first claimed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status change."
+        }
+      },
+      "required": ["ownerUid", "normalizedUsername", "status", "createdAt", "updatedAt"]
+    },
+    "UsernameLock": {
+      "title": "UsernameLock",
+      "description": "Zero-PII availability lock marker allowing single-document availability checks without exposing ownerUid or email.",
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "Lock state without owner identity.",
+          "enum": ["active", "reserved"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of lock update."
+        }
+      },
+      "required": ["state", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Minimal public profile resolved at /{username}. Contains zero UIDs, zero emails, and zero private settings.",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "description": "Public normalized username.",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Publicly approved display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when public profile was last updated."
+        }
+      },
+      "required": ["username", "displayName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private account identity and preferences accessible strictly to the owning Firebase UID."
+    },
+    "/usernames/{normalizedUsername}": {
+      "schema": { "$ref": "#/entities/UsernameRecord" },
+      "description": "Owner-scoped username ownership and reservation ledger."
+    },
+    "/usernameLocks/{normalizedUsername}": {
+      "schema": { "$ref": "#/entities/UsernameLock" },
+      "description": "Zero-PII single-document availability lock marker."
+    },
+    "/publicProfiles/{normalizedUsername}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Minimal public profile view resolved by username without exposing UIDs or PII."
+    }
+  }
+}

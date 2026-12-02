@@ -1,0 +1,6 @@
+{
+  "name": "BLACK BOX Accounts",
+  "description": "Official unified identity and account management platform for BLACK BOX Technology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
