@@ -79,8 +79,9 @@ export async function ensureUserProvisioned(params: {
   user: User;
   preferredLanguage: SupportedLocale;
   optionalCustomUsername?: string;
+  overrideDisplayName?: string;
 }): Promise<UserAccountProfile> {
-  const { user, preferredLanguage, optionalCustomUsername } = params;
+  const { user, preferredLanguage, optionalCustomUsername, overrideDisplayName } = params;
   const userRef = doc(db, 'users', user.uid);
 
   const existingSnap = await getDoc(userRef).catch((err) =>
@@ -133,7 +134,9 @@ export async function ensureUserProvisioned(params: {
     attempts += 1;
     const generatedId = generateSystemAccountId();
     const initialUsername = chosenHandle || generatedId;
-    const displayName = deriveInitialDisplayName(user);
+    const displayName =
+      (overrideDisplayName && sanitizeDisplayName(overrideDisplayName)) ||
+      deriveInitialDisplayName(user);
     const providers = extractProviders(user);
     const safeEmail = (user.email || '').slice(0, 254);
 

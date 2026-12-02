@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { checkUsernameAvailability, type AvailabilityStatus } from '../services/usernameService';
@@ -30,6 +30,8 @@ export function UsernamePicker({
   const { t } = useI18n();
   const [checking, setChecking] = useState(false);
   const [status, setStatus] = useState<AvailabilityStatus | null>(null);
+  const onValidityChangeRef = useRef(onValidityChange);
+  onValidityChangeRef.current = onValidityChange;
 
   const normalized = normalizeUsername(value);
   const isUnchanged = Boolean(currentUsername && normalized === normalizeUsername(currentUsername));
@@ -38,14 +40,14 @@ export function UsernamePicker({
     if (!normalized) {
       setStatus(null);
       setChecking(false);
-      onValidityChange?.(false, '');
+      onValidityChangeRef.current?.(false, '');
       return;
     }
 
     if (isUnchanged) {
       setStatus(null);
       setChecking(false);
-      onValidityChange?.(false, normalized);
+      onValidityChangeRef.current?.(false, normalized);
       return;
     }
 
@@ -57,14 +59,14 @@ export function UsernamePicker({
         const result = await checkUsernameAvailability(normalized, currentUid);
         if (cancelled) return;
         setStatus(result);
-        onValidityChange?.(
+        onValidityChangeRef.current?.(
           result.status === 'available' || result.status === 'reclaimable',
           result.normalized
         );
       } catch {
         if (!cancelled) {
           setStatus(null);
-          onValidityChange?.(false, normalized);
+          onValidityChangeRef.current?.(false, normalized);
         }
       } finally {
         if (!cancelled) setChecking(false);
@@ -75,7 +77,7 @@ export function UsernamePicker({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [normalized, isUnchanged, currentUid, onValidityChange]);
+  }, [normalized, isUnchanged, currentUid]);
 
   const getInvalidMessage = (
     reason: 'invalidLength' | 'invalidChars' | 'invalidEdges' | 'invalidConsecutive' | 'reserved'

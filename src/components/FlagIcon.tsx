@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import type { SupportedLocale } from '../i18n/types';
 
 export function FlagIcon({
@@ -8,7 +8,8 @@ export function FlagIcon({
   locale: SupportedLocale;
   className?: string;
 }) {
-  const clipId = `flag-clip-${locale}`;
+  const rawId = useId();
+  const clipId = `flag-clip-${locale}-${rawId.replace(/:/g, '')}`;
 
   return (
     <svg

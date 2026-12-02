@@ -115,14 +115,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<UserAccountProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
+  const [verifiedOverride, setVerifiedOverride] = useState<boolean | null>(null);
 
   const pendingUsernameRef = useRef<string | undefined>(undefined);
+  const pendingDisplayNameRef = useRef<string | undefined>(undefined);
+  const provisionInFlightRef = useRef<Promise<UserAccountProfile> | null>(null);
   const localeRef = useRef<SupportedLocale>(locale);
   localeRef.current = locale;
+
+  const provisionSafely = useCallback(async (firebaseUser: User): Promise<UserAccountProfile> => {
+    if (provisionInFlightRef.current) {
+      return provisionInFlightRef.current;
+    }
+    const run = ensureUserProvisioned({
+      user: firebaseUser,
+      preferredLanguage: localeRef.current,
+      optionalCustomUsername: pendingUsernameRef.current,
+      overrideDisplayName: pendingDisplayNameRef.current,
+    }).finally(() => {
+      provisionInFlightRef.current = null;
+    });
+    provisionInFlightRef.current = run;
+    return run;
+  }, []);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
+      setVerifiedOverride(firebaseUser ? firebaseUser.emailVerified : null);
       if (!firebaseUser) {
         setProfile(null);
         setAuthReady(true);
@@ -130,12 +150,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       try {
-        const provisioned = await ensureUserProvisioned({
-          user: firebaseUser,
-          preferredLanguage: localeRef.current,
-          optionalCustomUsername: pendingUsernameRef.current,
-        });
+        const provisioned = await provisionSafely(firebaseUser);
         pendingUsernameRef.current = undefined;
+        pendingDisplayNameRef.current = undefined;
         setProfile(provisioned);
         if (provisioned.preferredLanguage && provisioned.preferredLanguage !== localeRef.current) {
           setLocale(provisioned.preferredLanguage);
@@ -148,13 +165,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
 
     return () => unsubscribe();
-  }, [setLocale]);
+  }, [provisionSafely, setLocale]);
 
   const requiresVerification = useMemo(() => {
     if (!user) return false;
     const usesPassword = user.providerData.some((p) => p.providerId === 'password');
-    return usesPassword && !user.emailVerified;
-  }, [user]);
+    const isVerified = verifiedOverride ?? user.emailVerified;
+    return usesPassword && !isVerified;
+  }, [user, verifiedOverride]);
 
   const mapAuthError = useCallback(
     (err: unknown) => mapFirebaseAuthError(err, t),
@@ -171,17 +189,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           rememberMe ? browserLocalPersistence : browserSessionPersistence
         );
         const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-        const provisioned = await ensureUserProvisioned({
-          user: cred.user,
-          preferredLanguage: localeRef.current,
-        });
+        const provisioned = await provisionSafely(cred.user);
         setUser(cred.user);
+        setVerifiedOverride(cred.user.emailVerified);
         setProfile(provisioned);
       } finally {
         setAuthBusy(false);
       }
     },
-    [authBusy]
+    [authBusy, provisionSafely]
   );
 
   const registerWithEmail = useCallback(
@@ -193,32 +209,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }) => {
       if (authBusy) return;
       setAuthBusy(true);
+      const safeName = sanitizeDisplayName(params.displayName);
       pendingUsernameRef.current = params.optionalUsername;
+      pendingDisplayNameRef.current = safeName;
       try {
         const cred = await createUserWithEmailAndPassword(
           auth,
           params.email.trim(),
           params.password
         );
-        const safeName = sanitizeDisplayName(params.displayName);
         if (safeName) {
           await updateProfile(cred.user, { displayName: safeName });
         }
-        const provisioned = await ensureUserProvisioned({
-          user: cred.user,
-          preferredLanguage: localeRef.current,
-          optionalCustomUsername: params.optionalUsername,
-        });
+        const provisioned = await provisionSafely(cred.user);
         pendingUsernameRef.current = undefined;
+        pendingDisplayNameRef.current = undefined;
         setUser(cred.user);
+        setVerifiedOverride(cred.user.emailVerified);
         setProfile(provisioned);
         await sendEmailVerification(cred.user);
       } finally {
         pendingUsernameRef.current = undefined;
+        pendingDisplayNameRef.current = undefined;
         setAuthBusy(false);
       }
     },
-    [authBusy]
+    [authBusy, provisionSafely]
   );
 
   const signInWithSocial = useCallback(
@@ -235,20 +251,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             : githubProvider;
 
         const cred = await signInWithPopup(auth, provider);
-        const provisioned = await ensureUserProvisioned({
-          user: cred.user,
-          preferredLanguage: localeRef.current,
-          optionalCustomUsername: optionalUsername,
-        });
+        const provisioned = await provisionSafely(cred.user);
         pendingUsernameRef.current = undefined;
         setUser(cred.user);
+        setVerifiedOverride(cred.user.emailVerified);
         setProfile(provisioned);
       } finally {
         pendingUsernameRef.current = undefined;
         setAuthBusy(false);
       }
     },
-    [authBusy]
+    [authBusy, provisionSafely]
   );
 
   const sendVerification = useCallback(async () => {
@@ -260,17 +273,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!auth.currentUser) return false;
     await auth.currentUser.reload();
     const refreshed = auth.currentUser;
-    setUser({ ...refreshed } as User);
+    setUser(refreshed);
+    setVerifiedOverride(refreshed.emailVerified);
     if (refreshed.emailVerified) {
-      const provisioned = await ensureUserProvisioned({
-        user: refreshed,
-        preferredLanguage: localeRef.current,
-      });
+      const provisioned = await provisionSafely(refreshed);
       setProfile(provisioned);
       return true;
     }
     return false;
-  }, []);
+  }, [provisionSafely]);
 
   const requestPasswordReset = useCallback(async (email: string) => {
     await sendPasswordResetEmail(auth, email.trim());
